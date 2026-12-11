@@ -1,6 +1,16 @@
 #include "header.h"
 
+#ifdef _WIN32
+#include <cstdlib>
+#endif
+
 int headsize = sizeof(int);
+
+void clear_screen() {
+#ifdef _WIN32
+    std::system("cls");
+#endif
+}
 
 void menu() {
     std::cout << "\n\t _______________________MENU_______________________\n"
@@ -19,16 +29,15 @@ int size_file_data() {
 
 	int n = 0;
 	std::fstream fin;
-	fin.open("resources/input.txt", std::ios::in);
+	fin.open("input.txt", std::ios::in);
 
 	if (!fin.is_open()) {
 		std::cout << "Fail to open file!\n";
 		return n;
 	}
 
-	while (!fin.eof()) {
-		int temp;
-		fin >> temp;
+	int value;
+	while (fin >> value) {
 		n++;
 	}
 	return n;

@@ -19,6 +19,7 @@ struct Stack {
 };
 
 void menu();
+void clear_screen();
 
 template <class T>
 void undo_push(const Stack<T>& redo, Stack<T>*& undo);

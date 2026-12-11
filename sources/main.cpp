@@ -1,4 +1,4 @@
-#include "../function.h"
+#include "function.h"
 
 int main() {
 	bool reset = false;
@@ -64,7 +64,7 @@ int main() {
 			case 6:
 				reset = true;
 				is_running = false;
-				system("cls");
+				clear_screen();
 				std::cout << "\t  Reset is done!\n";
 				break;
 			case 7:

@@ -34,8 +34,8 @@ void read_data(T*& aData) {
 		std::cout << "Fail to open file!\n";
 		return;
 	}
-	while (!fin.eof()) {
-		fin >> aData[index++];
+	while (index < *((int*)origin_addr(aData)) && fin >> aData[index]) {
+		++index;
 	}
 
 	fin.close();
@@ -100,7 +100,7 @@ void delete_pos(T*& aData, int& pos) {
 	int sizeArr = *((int*)origin_addr<T>(aData));
 
 	if (pos > sizeArr || pos < 0) {
-		system("cls");
+		clear_screen();
 		std::cout << "\n\t Invalid pos!\n";
 		return;
 	}
@@ -113,7 +113,7 @@ void delete_pos(T*& aData, int& pos) {
 
 	*((int*)origin_addr<T>(aData)) = sizeArr - 1;
 
-	system("cls");
+	clear_screen();
 }
 
 template <class T>
@@ -121,7 +121,7 @@ void insert_pos_val(T*& aData, int& pos, int& val) {
 	int sizeArr = *((int*)origin_addr<T>(aData));
 
 	if (pos > sizeArr || pos < 0) {
-		system("cls");
+		clear_screen();
 		std::cout << "\n\t Invalid pos!\n";
 		return;
 	}
@@ -133,7 +133,7 @@ void insert_pos_val(T*& aData, int& pos, int& val) {
 	}
 	aData[pos] = val;
 
-	system("cls");
+	clear_screen();
 }
 
 template <class T>
@@ -155,7 +155,7 @@ void save_file_data(T*& aData) {
 			fout << " ";
 		}
 	}
-	system("cls");
+	clear_screen();
 }
 
 template <class T>
@@ -183,7 +183,7 @@ void undo_stack(T*& aData, Stack<T>*& undo, Stack<T>*& redo) {
 	int sizeStack = *((int*)origin_addr(undo));
 
 	if (sizeStack == 0 || aData == nullptr) {
-		system("cls");
+		clear_screen();
 		return;
 	}
 
@@ -197,7 +197,7 @@ void undo_stack(T*& aData, Stack<T>*& undo, Stack<T>*& redo) {
 		redo_push(undo[sizeStack - 1], redo);
 		undo = resize_arr(undo, sizeStack - 1);
 	}
-	system("cls");
+	clear_screen();
 }
 
 // Lưu những stack được lấy ra khỏi undo
@@ -206,7 +206,7 @@ void redo_stack(T*& aData, Stack<T>*& undo, Stack<T>*& redo) {
 	int sizeStack = *((int*)origin_addr(redo));
 
 	if (sizeStack == 0 || aData == nullptr) {
-		system("cls");
+		clear_screen();
 		return;
 	}
 
@@ -220,7 +220,7 @@ void redo_stack(T*& aData, Stack<T>*& undo, Stack<T>*& redo) {
 		undo_push(redo[sizeStack - 1], undo);
 		redo = resize_arr(redo, sizeStack - 1);
 	}
-	system("cls");
+	clear_screen();
 }
 
 // Chèn phần undo vừa đc thực hiện vào cuối stack của redo
